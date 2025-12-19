@@ -3,22 +3,8 @@
 #include<iostream>
 #include <string>
 
-static int function(std::string str, int forbidden_length)
-{
-	try {
-		if (str.length() == forbidden_length) throw std::exception();
-		else {
-			  std::cout << "The length of the word " << '"' << str << '"' << " is " << str.length() << std::endl;
-			  return 0;
-		     }
-        }
-	catch (std::exception)
-	{
-     std::cout << "You have entered a word of a forbidden length! Goodbye";
-	}
 
-}
-
+static int function(std::string str, int forbidden_length);
 
 int main()
 {
@@ -31,11 +17,30 @@ int main()
 	{
 	std::cout << "Enter the word: ";
 	std::cin >> myWord;
-	num = function(myWord, forbidden_length);
+	try
+	{
+		function(myWord, forbidden_length);
+        std::cout << "The length of the word " << '"' << myWord << '"' << " is " << myWord.length() << std::endl;
+	}
+	catch (std::exception) 
+	{
+		std::cout << "You have entered a word of a forbidden length! Goodbye";
+		num = 1;
+	}
+	catch (...) { 
+		std::cout << "Unknown error" << std::endl; 
+		num = 1;
+	}
+
  	} while (!num);
 	
 		
 	return EXIT_SUCCESS;
+}
+static int function(std::string str, int forbidden_length)
+{
+	if (str.length() == forbidden_length) throw std::exception();
+	return str.length();
 }
 /*
 Введите запретную длину : 5
